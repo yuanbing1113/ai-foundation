@@ -1,0 +1,18 @@
+# base deep learning lib(cpu version)
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+
+# Hugging Face 
+transformers==4.49.0
+datasets==3.3.2
+accelerate==1.4.0
+
+# ONNX inference
+onnxruntime==1.20.1
+
+# API service
+fastapi==0.115.8
+uvicorn==0.34.0
+
+scikit-learn==1.6.1

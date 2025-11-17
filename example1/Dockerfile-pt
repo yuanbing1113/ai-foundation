@@ -1,0 +1,23 @@
+FROM pytorch/pytorch:latest
+
+# 设置工作目录
+WORKDIR /workspace
+
+# 安装必要的系统包
+RUN apt-get update && apt-get install -y \
+    psutil \
+    && rm -rf /var/lib/apt/lists/*
+
+# 安装 Python 依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt https://mirrors.sustech.edu.cn/pypi/web/simple
+
+# 设置环境变量
+ENV PYTHONUNBUFFERED=1
+ENV CUDA_LAUNCH_BLOCKING=1
+
+# 复制训练代码
+COPY . .
+
+# 设置入口点
+CMD ["python", "train_data.py"]
